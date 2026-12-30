@@ -49,3 +49,8 @@ npm run dev
 資料存在 `backend/data/`，刪除該資料夾即可重置。測試：在 `backend` 執行 `./mvnw test`。
 
 留言板的登入金鑰預設每次啟動隨機產生，重啟後需重新登入。要固定的話，設定環境變數 `APP_JWT_SECRET`（至少 32 bytes）。
+
+## 部署
+
+- **記帳本、旅行比價、待辦清單**：推送到 `master` 時由 GitHub Actions 部署到 GitHub Pages。需先在 repo 的 Settings → Pages，把 Source 設為「GitHub Actions」。
+- **留言板、購物車**：在 [Render](https://dashboard.render.com) 選 New → Blueprint 並連結此 repo，會依 `render.yaml` 建立兩個服務。免費方案閒置 15 分鐘會休眠，且休眠或重啟後 H2 資料會清空。

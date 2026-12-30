@@ -1,0 +1,19 @@
+# Render Blueprint：部署留言板與購物車（免費方案，資料在重啟或休眠後會清空）
+services:
+  - type: web
+    name: expressapi-board
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: projects/board
+    healthCheckPath: /api/feeds
+    envVars:
+      - key: APP_JWT_SECRET
+        generateValue: true
+  - type: web
+    name: expressapi-shop
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: projects/shop
+    healthCheckPath: /api/products
